@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   onAuthStateChanged,
+  signInAnonymously,
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
@@ -59,6 +60,12 @@ export default function App() {
           <button className="primary" onClick={startSignIn}>
             Sign in with Google
           </button>
+          <button
+            className="ghost"
+            onClick={() => signInAnonymously(auth).catch((err) => console.error(err))}
+          >
+            Try it without signing in
+          </button>
         </div>
       </div>
     )
@@ -69,7 +76,7 @@ export default function App() {
       <header className="app-header">
         <h1>Reminders</h1>
         <div className="user">
-          <span>{user.displayName || user.email}</span>
+          <span>{user.isAnonymous ? 'Trying it out (guest)' : user.displayName || user.email}</span>
           <button className="ghost" onClick={() => signOut(auth)}>
             Sign out
           </button>
