@@ -14,13 +14,13 @@ function formatDue(iso) {
 // memo so unaffected rows don't re-render when one row toggles.
 // With stable onToggle / onDelete refs (useCallback in parent), this makes
 // toggling one reminder in a list of 50 touch only that one row.
-function ReminderItem({ reminder, onToggle, onDelete }) {
+function ReminderItem({ reminder, onToggle, onDelete, now }) {
   const dueLabel = useMemo(() => formatDue(reminder.dueAt), [reminder.dueAt])
 
   const overdue = useMemo(() => {
     if (!reminder.dueAt || reminder.done) return false
-    return new Date(reminder.dueAt).getTime() < Date.now()
-  }, [reminder.dueAt, reminder.done])
+    return new Date(reminder.dueAt).getTime() < now
+  }, [reminder.dueAt, reminder.done, now])
 
   return (
     <li className={`reminder-item${reminder.done ? ' done' : ''}`}>

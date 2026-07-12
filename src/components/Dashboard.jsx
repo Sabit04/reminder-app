@@ -19,6 +19,15 @@ export default function Dashboard({ userId }) {
   const [reminders, setReminders] = useState([])
   const [filter, setFilter] = useState('all') // all | active | done
 
+  // Shared "current time" for overdue checks. Read from state (not a live
+  // Date.now() call during render) so rendering stays pure, and ticks once
+  // a minute so an item's overdue badge doesn't get stuck stale.
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const interval = setInterval(() => setNow(Date.now()), 60_000)
+    return () => clearInterval(interval)
+  }, [])
+
   // Real-time sync with Firestore. onSnapshot pushes updates to every
   // connected device the moment Firestore changes.
   useEffect(() => {
@@ -104,6 +113,7 @@ export default function Dashboard({ userId }) {
         reminders={visibleReminders}
         onToggle={toggleDone}
         onDelete={removeReminder}
+        now={now}
       />
     </main>
   )
